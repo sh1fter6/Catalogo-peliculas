@@ -56,27 +56,27 @@ function tiempoTotalVisto() {
 marcarVista("Spiderman");
 console.log(`Tiempo total visto: ${tiempoTotalVisto()} minutos`)
 
+const iniciarMenu = () => {
+    console.log("###ETAPA FINAL###")
 
-console.log("###ETAPA FINAL###")
-
-const pedirSeleccion = (mensaje, items, formatear) => {
-    let msg = mensaje;
-    while (true) {
-        let opciones = items.map((item, idx) => `${idx + 1}. ${formatear(item)}`).join("\n");
-        let entrada = prompt(`${msg} (Enter para volver):\n${opciones}`);
-        if (entrada === null || entrada.trim() === "") return null;
-        let indice = Number(entrada) - 1;
-        if (isNaN(entrada) || indice < 0 || indice >= items.length) {
-            msg = "Selección inválida. Reintente";
-            continue;
+    const pedirSeleccion = (mensaje, items, formatear) => {
+        let msg = mensaje;
+        while (true) {
+            let opciones = items.map((item, idx) => `${idx + 1}. ${formatear(item)}`).join("\n");
+            let entrada = prompt(`${msg} (Enter para volver):\n${opciones}`);
+            if (entrada === null || entrada.trim() === "") return null;
+            let indice = Number(entrada) - 1;
+            if (isNaN(entrada) || indice < 0 || indice >= items.length) {
+                msg = "Selección inválida. Reintente";
+                continue;
+            }
+            return items[indice];
         }
-        return items[indice];
-    }
-};
-let opcion;
+    };
+    let opcion;
 
-do {
-    opcion = Number(prompt(`Selecciona una opción:
+    do {
+        opcion = Number(prompt(`Selecciona una opción:
      1) Agregar Película
      2) Ver Películas
      3) Marcar como vista 
@@ -86,62 +86,63 @@ do {
      7) Salir
     `));
 
-    switch (opcion) {
-        case 1:
-            const titulo = prompt("Ingrese el titulo de la pelicula");
-            if (titulo.trim() === "") {
-                console.log("El titulo no puede estar vacio");
+        switch (opcion) {
+            case 1:
+                const titulo = prompt("Ingrese el titulo de la pelicula");
+                if (titulo.trim() === "") {
+                    console.log("El titulo no puede estar vacio");
+                    break;
+                }
+                const genero = prompt("Ingrese el genero de la pelicula, primera letra mayuscula, con tilde según corresponda ");
+                if (genero.trim() === "") {
+                    console.log("El genero no puede estar vacio");
+                    break;
+                }
+                const duracion = Number(prompt("Ingrese la duracion de la pelicula"));
+                if (isNaN(duracion)) {
+                    console.log("La duracion debe ser un numero positivo");
+                    break;
+                }
+
+                agregar(titulo, genero, duracion);
                 break;
-            }
-            const genero = prompt("Ingrese el genero de la pelicula, primera letra mayuscula, con tilde según corresponda ");
-            if (genero.trim() === "") {
-                console.log("El genero no puede estar vacio");
+
+
+            case 2:
+                console.log("### Peliculas ###")
+
+                peliculas.forEach((p, i) => console.log(`${p.titulo} (${p.genero} ${p.duracion} min), ${p.vista ? "✅" : "❌"}`));
                 break;
-            }
-            const duracion = Number(prompt("Ingrese la duracion de la pelicula"));
-            if (isNaN(duracion)) {
-                console.log("La duracion debe ser un numero positivo");
+
+
+            case 3:
+                let peliElegida = pedirSeleccion("Marcar como vista, seleccione una película", peliculas, p => p.titulo);
+                if (peliElegida !== null) {
+                    console.log(marcarVista(peliElegida.titulo));
+                }
                 break;
-            }
+            case 4:
+                let listaActualizada = [...new Set(peliculas.map(p => p.genero))];
+                let generoElegido = pedirSeleccion("Seleccione un género a filtrar", listaActualizada, g => g);
+                if (generoElegido !== null) {
+                    porGenero(generoElegido);
+                }
+                break;
+            case 5:
+                console.log(`Te falta por ver: ${recomendar().join(", ")}`)
+                break;
+            case 6:
+                console.log(`Llevas visto: ${tiempoTotalVisto()} minutos`)
+                break;
+            case 7:
+                console.log("Menú cerrado, Recargue la pagina para abrilo nuevamente. Buen Maratón!!!");
+                break;
+            default:
+                console.log("Opción inválida");
+                break;
+        }
 
-            agregar(titulo, genero, duracion);
-            break;
+    } while (opcion !== 7);
+};
 
-
-        case 2:
-            console.log("### Peliculas ###")
-
-            peliculas.forEach((p, i) => console.log(`${p.titulo} (${p.genero} ${p.duracion} min), ${p.vista ? "✅" : "❌"}`));
-            break;
-
-
-        case 3:
-            let peliElegida = pedirSeleccion("Marcar como vista, seleccione una película", peliculas, p => p.titulo);
-            if (peliElegida !== null) {
-                console.log(marcarVista(peliElegida.titulo));
-            }
-            break;
-        case 4:
-            let listaActualizada = [...new Set(peliculas.map(p => p.genero))];
-            let generoElegido = pedirSeleccion("Seleccione un género a filtrar", listaActualizada, g => g);
-            if (generoElegido !== null) {
-                porGenero(generoElegido);
-            }
-            break;
-        case 5:
-            console.log(`Te falta por ver: ${recomendar().join(", ")}`)
-            break;
-        case 6:
-            console.log(`Llevas visto: ${tiempoTotalVisto()} minutos`)
-            break;
-        case 7:
-            console.log("Menú cerrado, Recargue la pagina para abrilo nuevamente. Buen Maratón!!!");
-            break;
-        default:
-            console.log("Opción inválida");
-            break;
-    }
-
-} while (opcion !== 7);
-
-
+setTimeout(iniciarMenu, 200);
