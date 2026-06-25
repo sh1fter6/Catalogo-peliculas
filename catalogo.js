@@ -3,14 +3,16 @@ const peliculas = [
     { titulo: "Coco", genero: "Animación", duracion: 105, vista: false },
     { titulo: "Inception", genero: "Acción", duracion: 148, vista: false },
 ];
-
+console.log("####ETAPA 1####")
 peliculas.forEach((p, i) => console.log(`${p.titulo} (${p.genero} ${p.duracion} min)`));
 
+console.log("####ETAPA 2####")
 const agregar = (titulo, genero, duracion) => peliculas.push({ titulo, genero, duracion, vista: false });
 
 agregar('Spiderman', 'Accion', 142);
 console.log(`Total de peliculas: ${peliculas.length}`);
 
+console.log("####ETAPA 3####")
 function marcarVista(titulo) {
     const peli = peliculas.find(p => p.titulo === titulo);
     if (!peli) {
@@ -36,3 +38,9 @@ const porGenero = (genero) => {
 
 porGenero("Animación");
 porGenero("Acción");
+
+console.log("####ETAPA 5####")
+
+let recomendar = () => peliculas.filter((p) => !p.vista)
+
+console.log(`Te recomendamos: ${recomendar().map(p => p.titulo).join(", ")}`)
