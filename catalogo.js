@@ -26,3 +26,13 @@ function marcarVista(titulo) {
 marcarVista("Matrix");
 marcarVista("Titanic");
 
+
+console.log("####ETAPA 4####")
+const porGenero = (genero) => {
+    const filtradas = peliculas.filter(p => p.genero === genero);
+    console.log(`${genero}:`, filtradas.map(p => p.titulo).join(", "));
+    return filtradas;
+}
+
+porGenero("Animación");
+porGenero("Acción");
