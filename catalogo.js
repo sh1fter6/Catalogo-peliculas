@@ -17,16 +17,16 @@ function marcarVista(titulo) {
     const peli = peliculas.find(p => p.titulo === titulo);
     if (!peli) {
 
-        console.log(`Pelicula ${titulo} no encontrada`);
+        return (`Pelicula "${titulo}" no encontrada`);
 
     } else {
         peli.vista = true;
-        console.log(`Pelicula ${titulo} marcada como vista`);
+        return (`${titulo} marcada como vista`);
     }
 }
 
-marcarVista("Matrix");
-marcarVista("Titanic");
+console.log(marcarVista("Matrix"));
+console.log(marcarVista("Titanic"));
 
 
 console.log("####ETAPA 4####")
@@ -44,3 +44,17 @@ console.log("####ETAPA 5####")
 let recomendar = () => peliculas.filter((p) => !p.vista)
 
 console.log(`Te recomendamos: ${recomendar().map(p => p.titulo).join(", ")}`)
+
+
+console.log("###ETAPA 6###")
+
+function tiempoTotalVisto() {
+    return peliculas.filter((p) => p.vista).reduce((acc, p) => acc + p.duracion, 0);
+
+}
+marcarVista("Spiderman");
+console.log(`Tiempo total visto: ${tiempoTotalVisto()} minutos`)
+
+
+console.log("###ETAPA 7###")
+
