@@ -59,9 +59,6 @@ console.log(`Tiempo total visto: ${tiempoTotalVisto()} minutos`)
 
 console.log("###ETAPA FINAL###")
 
-let generos = peliculas.map(p => p.genero);
-let generosSinRepetir = new Set(generos);
-let lista = ([...generosSinRepetir]);
 const pedirSeleccion = (mensaje, items, formatear) => {
     let msg = mensaje;
     while (true) {
@@ -125,7 +122,8 @@ do {
             }
             break;
         case 4:
-            let generoElegido = pedirSeleccion("Seleccione un género a filtrar", lista, g => g);
+            let listaActualizada = [...new Set(peliculas.map(p => p.genero))];
+            let generoElegido = pedirSeleccion("Seleccione un género a filtrar", listaActualizada, g => g);
             if (generoElegido !== null) {
                 porGenero(generoElegido);
             }
